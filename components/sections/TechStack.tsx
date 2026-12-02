@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import StackIcon from "tech-stack-icons";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -33,7 +33,13 @@ const STACK = [
 
 export default function TechStack() {
 	const sectionRef = useRef<HTMLElement>(null);
-	const { theme } = useTheme();
+	const { resolvedTheme } = useTheme();
+	// The server can't know the visitor's theme, so render the dark variant until mounted.
+	// Reading the theme during the first render caused a hydration mismatch.
+	const [mounted, setMounted] = useState(false);
+	useEffect(() => setMounted(true), []);
+	const iconTheme: "dark" | "light" =
+		mounted && resolvedTheme === "light" ? "light" : "dark";
 
 	useEffect(() => {
 		const ctx = gsap.context(() => {
@@ -89,7 +95,7 @@ export default function TechStack() {
 										tech.name === "socketio" ||
 										tech.name === "github" ||
 										tech.name === "shadcnui"
-											? (theme as "dark" | "light")
+											? iconTheme
 											: "grayscale"
 									}
 									style={{ width: "40px", height: "40px" }}
