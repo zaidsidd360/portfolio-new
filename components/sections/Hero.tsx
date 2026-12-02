@@ -3,8 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
-import { SquareTerminal, X } from "lucide-react";
+import { X } from "lucide-react";
 import HeroStatus from "@/components/HeroStatus";
+
+// three.js stays out of the first load.
+const HeroKeycaps = dynamic(() => import("@/components/HeroKeycaps"), {
+	ssr: false,
+	loading: () => <div className="h-[54px] w-[100px]" />,
+});
 
 // styled-components inside the library is client-only, so skip SSR to avoid
 // hydration/registry issues and keep it out of the initial bundle.
@@ -63,7 +69,8 @@ export default function Hero() {
 				if (openRef.current) {
 					setTerminalOpen(false);
 				} else {
-					openTerminal();
+					// Let the keycaps finish their press before the hero swaps to the terminal.
+					window.setTimeout(openTerminal, 220);
 				}
 			}
 		};
@@ -124,21 +131,8 @@ export default function Hero() {
 								isMac={isMac}
 								onOpenTerminal={openTerminal}
 							/>
-							<div className="group relative md:flex items-center hidden">
-								<button
-									type="button"
-									onClick={openTerminal}
-									aria-label="Open interactive terminal"
-									className="cursor-pointer text-fg-muted transition-colors hover:text-fg"
-								>
-									<SquareTerminal className="animate-bounce" size={20} strokeWidth={1.5} />
-								</button>
-								{/* Shortcut hint on hover */}
-								<span className="pointer-events-none absolute right-0 top-full z-10 mt-2 flex items-center gap-1 whitespace-nowrap rounded-md border border-line bg-bg px-2 py-1 font-mono text-[11px] text-fg-muted opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100">
-									<kbd className="font-mono">{isMac ? "⌘" : "Ctrl"}</kbd>
-									<span className="opacity-60">+</span>
-									<kbd className="font-mono">J</kbd>
-								</span>
+							<div className="hidden shrink-0 md:block">
+								<HeroKeycaps isMac={isMac} onPress={openTerminal} />
 							</div>
 						</div>
 
