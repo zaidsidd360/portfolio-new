@@ -80,7 +80,15 @@ function Whoami(): ReactElement {
         <a style={link} href="https://vujis.com" target="_blank" rel="noopener noreferrer">
           Vujis
         </a>
-        .
+        , shipping{" "}
+        <a style={link} href="https://stenonite.zaidsiddiqui.dev" target="_blank" rel="noopener noreferrer">
+          Stenonite
+        </a>{" "}
+        and{" "}
+        <a style={link} href="https://antymo.com" target="_blank" rel="noopener noreferrer">
+          Antymo
+        </a>{" "}
+        on the side.
       </div>
     </Block>
   );
@@ -146,6 +154,8 @@ function Contact(): ReactElement {
     ["email", "hi@zaidsiddiqui.dev", "mailto:hi@zaidsiddiqui.dev"],
     ["github", "github.com/zaidsidd360", "https://github.com/zaidsidd360"],
     ["linkedin", "linkedin.com/in/zaidsidd360", "https://linkedin.com/in/zaidsidd360"],
+    ["stenonite", "stenonite.zaidsiddiqui.dev", "https://stenonite.zaidsiddiqui.dev"],
+    ["antymo", "antymo.com", "https://antymo.com"],
   ];
   return (
     <Block>
