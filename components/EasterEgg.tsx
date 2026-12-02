@@ -6,6 +6,7 @@ const EGGS = [
   // The Office
   {
     show: "The Office",
+    weight: 20,
     quotes: [
       { text: "Bears. Beets. Battlestar Galactica.", attr: "Dwight Schrute" },
       { text: "I'm not superstitious, but I am a little stitious.", attr: "Michael Scott" },
@@ -18,6 +19,7 @@ const EGGS = [
   // Breaking Bad
   {
     show: "Breaking Bad",
+    weight: 20,
     quotes: [
       { text: "I am the one who knocks.", attr: "Walter White" },
       { text: "Science, bitch!", attr: "Jesse Pinkman" },
@@ -30,11 +32,10 @@ const EGGS = [
   // Better Call Saul
   {
     show: "Better Call Saul",
+    weight: 20,
     quotes: [
       { text: "It's all good, man.", attr: "Jimmy McGill" },
       { text: "You know what? I'm gonna take that as a sign.", attr: "Jimmy McGill" },
-      { text: "I'm the guy who's gonna save your ass.", attr: "Jimmy McGill" },
-      { text: "As my brother used to say... let the universe do the rest.", attr: "Jimmy McGill" },
     ],
     emoji: "⚖️",
     color: "#c0863a",
@@ -42,6 +43,7 @@ const EGGS = [
   // Silicon Valley
   {
     show: "Silicon Valley",
+    weight: 40,
     quotes: [
       // Jian-Yang
       { text: "Not hotdog.", attr: "Jian-Yang" },
@@ -49,16 +51,16 @@ const EGGS = [
       { text: "Question for you. What's better than an octopus recipe? Answer for you. Eight recipes for octopus.", attr: "Jian-Yang" },
       // Erlich
       { text: "You just brought piss to a shit fight!", attr: "Erlich Bachman" },
-      { text: "Apple, Google, Hewlett-Packard, even Aviato, all of them were started in unzoned garages.", attr: "Erlich Bachman" },
+      { text: "We are going to win even if I have to go into the auditorium and personally jerk off every guy in the audience.", attr: "Erlich Bachman" },
       // Gilfoyle
-      { text: "It has all that going for it, Richard, and I still hate it.", attr: "Bertram Gilfoyle" },
       { text: "I'm sure you can find your way out with one of your two faces.", attr: "Bertram Gilfoyle" },
+      { text: "I'm going to put this as delicately as I know how. You can chortle my balls.", attr: "Bertram Gilfoyle" },
       // Jared
       { text: "Hey! Sorry if I scared you, I know I have somewhat ghost-like features.", attr: "Jared Dunn" },
       { text: "I've always been very adept at taking the shape of whatever shoe is pressed down upon me so I can try to make it work.", attr: "Jared Dunn" },
       // The rest
       { text: "Failure is growth. Failure is learning. But sometimes failure is just failure.", attr: "Gavin Belson" },
-      { text: "Face it, Jared, being too early is the same as being wrong.", attr: "Richard Hendricks" },
+      { text: "Let's just think different. Uh, don't think different, that's Apple. Umm, let's just... let's just do it. I know that's Nike. Fuck it, I don't know. Let's make it happen.", attr: "Richard Hendricks" },
     ],
     emoji: "🌭",
     color: "#4f9a5c",
@@ -72,7 +74,10 @@ export default function EasterEgg() {
 
   useEffect(() => {
     // Pick a random show + random quote deterministically per session
-    const randomEgg = EGGS[Math.floor(Math.random() * EGGS.length)];
+    // Weighted pick: shows I'm watching now come up more often.
+    const total = EGGS.reduce((sum, e) => sum + e.weight, 0);
+    let roll = Math.random() * total;
+    const randomEgg = EGGS.find((e) => (roll -= e.weight) < 0) ?? EGGS[0];
     const randomQuote = randomEgg.quotes[Math.floor(Math.random() * randomEgg.quotes.length)];
     setEgg(randomEgg);
     setQuote(randomQuote);
